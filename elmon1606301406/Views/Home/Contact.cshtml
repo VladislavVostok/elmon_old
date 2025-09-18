@@ -1,0 +1,97 @@
+﻿@model IEnumerable<elmon1606301406.Models.v_device_Model>
+
+@{
+    ViewBag.Title = "Contact";
+}
+<html lang="ru">
+<head>
+   
+</head>
+<body>
+
+<div class="jumbotron" style="width:100%;">
+    <div class="field">
+        <button name="add_device" class="btn btn-info" onclick="window.location.href='/EditDevice/CreateDevice'">Создать устройство</button>
+    </div>
+    <br />
+    <br />
+    Отображать: <br />
+    <form id="rowsform">
+        <input type="checkbox" id="1" checked="checked" onclick="ShowOrHide(1)" /> Название
+        <input type="checkbox" id="2" checked="checked" onclick="ShowOrHide(2)" /> Описание
+        <input type="checkbox" id="3" checked="checked" onclick="ShowOrHide(3)" /> Адрес
+        <input type="checkbox" id="4" checked="checked" onclick="ShowOrHide(4)" /> Подробное описание
+        <input type="checkbox" id="5" checked="checked" onclick="ShowOrHide(5)" /> Статус
+        <input type="checkbox" id="6" checked="checked" onclick="ShowOrHide(6)" /> Описание события
+        <input type="checkbox" id="7" checked="checked" onclick="ShowOrHide(7)" /> Время
+    </form> <br />
+    <div class="alert"></div>
+    <table class="table" style="display: block; overflow: auto;">
+        <tr>
+            <th>
+                Номер опоры
+            </th>
+            <th>
+                Контроллер
+            </th>
+            <th>
+                Описание
+            </th>
+            <th>
+                Адрес
+            </th>
+            <th>
+                Статус
+            </th>
+            <th>
+                Описание события
+            </th>
+            <th>
+                Время
+            </th>
+            <th>
+                Изменить
+            </th>
+            <th>
+                Удалить
+            </th>
+        </tr>
+
+        @foreach (var users in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => users.detailed_desc)
+                </td>
+                <td>
+                    @Html.ActionLink(users.object_name, "Detail", new { name = users.object_name.Trim() })
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => users.description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => users.address)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => users.status_name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => users.mes_text)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => users.DT)
+                </td>
+                <td align="center">
+                    <a href='/Home/ObjectSettings?name=@users.object_name'><img src="~/Content/edit.png" height="15" width="15"></a>
+                </td>
+                <td align="center">
+                    <a href='/EditDevice/DeleteDevice?name=@users.object_name'><img src="~/Content/delete.png" height="15" width="15"></a> 
+                </td>
+            </tr>
+        }
+
+    </table>
+
+</div>
+    </body>
+</html>

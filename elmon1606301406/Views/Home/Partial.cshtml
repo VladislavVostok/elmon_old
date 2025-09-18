@@ -1,0 +1,478 @@
+﻿@model elmon1606301406.Models.manage_equipment_bunker
+
+@{
+    ViewBag.Title = "Управление_нагрузкой";
+}
+
+<script type="text/javascript" src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="~/Scripts/partial_manage_power.js"></script>
+<script type="text/javascript" src="~/Scripts/partial_manage_equipment.js"></script>
+
+<script type="text/javascript">
+    function back() {
+       window.location.replace(window.location.origin + "/Home/Detail?name=@Model.object_name_s");
+    }
+</script>
+
+
+<div class="ebobo">
+   
+    <div class="col-lg-7 first_div">
+        <input type="submit" class="btn btn-primary" value="Назад" onclick="back()" style="width:100px; margin-bottom: 15px;" />
+        <div class="side-body padding-top" id="partialcontainer" style="height: 500px; padding-bottom: 15px;"></div>
+    </div>
+
+
+    <div class="col-lg-7" style="margin: auto;">
+        <div class="form-manage-equipment-bunker">
+            <div class="modal-header">
+                <h4>Панель управления приборами бункера для @Model.object_name_s</h4>
+            </div>
+            <div class="modal-body">
+                <form name="manage_equipment_bunker_s" id="manage_equipment_bunker_s" method="post" action="Partial">
+                    <table class="table table-hover">
+                        <tr>
+                            <td>Пускатель 1</td>
+                            <td>
+
+                                <label class="btn btn-success">
+                                    <input type="radio" id="Puskatel1_s_on" name="Puskatel1_s" value="on">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input type="radio" id="Puskatel1_s_off" name="Puskatel1_s" value="off">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr data-toggle="buttons">
+                            <td>Извещатель пожарной сигнализации</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="PozharAvto_s_on" name="PozharAvto_s" value="on" type="radio">Автомат.
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="PozharAvto_s_off" name="PozharAvto_s" value="off" type="radio">С сервера
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Маяк 12-3М</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Mayak1_s_on" name="Mayak1_s" value="on" type="radio"> Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Mayak1_s_off" name="Mayak1_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Маяк 12-К</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Mayak2_s_on" name="Mayak2_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Mayak2_s_off" name="Mayak2_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Осветитель</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Svet_s_on" name="Svet_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Svet_s_off" name="Svet_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Климат бункера</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="KlimatAvto_s_on" name="KlimatAvto_s" value="on" type="radio">Автомат.
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="KlimatAvto_s_off" name="KlimatAvto_s" value="off" type="radio">С сервера
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Насос 1</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Nasos1_s_on" name="Nasos1_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Nasos1_s_off" name="Nasos1_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Насос 2</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Nasos2_s_on" name="Nasos2_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Nasos2_s_off" name="Nasos2_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Вентилятор 1</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Vent1_s_on" name="Vent1_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Vent1_s_off" name="Vent1_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Вентилятор 2</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Vent2_s_on" name="Vent2_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Vent2_s_off" name="Vent2_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Заслонка 1</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Zasl1_s_on" name="Zasl1_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Zasl1_s_off" name="Zasl1_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Заслонка 2</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Zasl2_s_on" name="Zasl2_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Zasl2_s_off" name="Zasl2_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Антиобледенители</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Nagrev1_s_on" name="Nagrev1_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Nagrev1_s_off" name="Nagrev1_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Обогреватель</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Nagrev2_s_on" name="Nagrev2_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Nagrev2_s_off" name="Nagrev2_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Кондиционер 1</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Kond1_s_on" name="Kond1_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Kond1_s_off" name="Kond1_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Кондиционер 2</td>
+                            <td>
+                                <label class="btn btn-success">
+                                    <input id="Kond2_s_on" name="Kond2_s" value="on" type="radio">Включить
+                                </label>
+                            </td>
+                            <td>
+                                <label class="btn btn-danger">
+                                    <input id="Kond2_s_off" name="Kond2_s" value="off" type="radio">Выключить
+                                </label>
+                            </td>
+                        </tr>
+
+                        @Html.Hidden("object_name_s", @Model.object_name_s)
+
+                        <tr>
+                            <td>
+                                <button type="submit" class="btn btn-primary" id="send_button" onclick="send_form()">Отправить</button>
+                            </td>
+                            <td>
+                                <button name="refresh" class="btn btn-primary">Обновить</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                <label class="label-message-power">Сообщение: <span id="message">@Model.outputmessage</span></label>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    /**
+     * Получаем и запускае репорт в контейнере.
+     */
+
+    $(document).ready(function () {
+         var Puskatel1 = @Model.Puskatel1;
+         if (Puskatel1 != 0) {
+             $("#Puskatel1_s_on").prop({
+                 disabled: true
+             });
+             
+         } else {
+             $("#Puskatel1_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var KlimatAvto = @Model.KlimatAvto;
+         if (KlimatAvto != 0) {
+             $("#KlimatAvto_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#KlimatAvto_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Kond1 = @Model.Kond1;
+         if (Kond1 != 0) {
+             $("#Kond1_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Kond1_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Kond2 = @Model.Kond2;
+         if (Kond2 != 0) {
+             $("#Kond2_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Kond2_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Mayak1 = @Model.Mayak1;
+         if (Mayak1 != 0) {
+             $("#Mayak1_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Mayak1_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Mayak2 = @Model.Mayak2;
+         if (Mayak2 != 0) {
+             $("#Mayak2_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Mayak2_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Nagrev1 = @Model.Nagrev1;
+         if (Nagrev1 != 0) {
+             $("#Nagrev1_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Nagrev1_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Nagrev2 = @Model.Nagrev2;
+         if (Nagrev2 != 0) {
+             $("#Nagrev2_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Nagrev2_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Nasos1 = @Model.Nasos1;
+         if (Nasos1 != 0) {
+             $("#Nasos1_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Nasos1_s_off").prop({
+                 disabled: true
+             });
+         }
+
+         var Nasos2 = @Model.Nasos2;
+         if (Nasos2 != 0) {
+             $("#Nasos2_s_on").prop({
+                 disabled: true
+             });
+         } else {
+             $("#Nasos2_s_off").prop({
+                 disabled: true
+             });
+         }
+
+        var PozharAvto = @Model.PozharAvto;
+        if (PozharAvto != 0) {
+            $("#PozharAvto_s_on").prop({
+                disabled: true
+            });
+        } else {
+            $("#PozharAvto_s_off").prop({
+                disabled: true
+            });
+        }
+
+        var Svet = @Model.Svet;
+        if (Svet != 0) {
+            $("#Svet_s_on").prop({
+                disabled: true
+            });
+        } else {
+            $("#Svet_s_off").prop({
+                disabled: true
+            });
+        }
+
+        var Vent1 = @Model.Vent1;
+        if (Vent1 != 0) {
+            $("#Vent1_s_on").prop({
+                disabled: true
+            });
+        } else {
+            $("#Vent1_s_off").prop({
+                disabled: true
+            });
+        }
+
+        var Vent2 = @Model.Vent2;
+        if (Vent2 != 0) {
+            $("#Vent2_s_on").prop({
+                disabled: true
+            });
+        } else {
+            $("#Vent2_s_off").prop({
+                disabled: true
+            });
+        }
+
+        var Zasl1 = @Model.Zasl1;
+        if (Zasl1 != 0) {
+            $("#Zasl1_s_on").prop({
+                disabled: true
+            });
+        } else {
+            $("#Zasl1_s_off").prop({
+                disabled: true
+            });
+        }
+
+        var Zasl2 = @Model.Zasl2;
+        if (Zasl2 != 0) {
+            $("#Zasl2_s_on").prop({
+                disabled: true
+            });
+        } else {
+            $("#Zasl2_s_off").prop({
+                disabled: true
+            });
+        }
+
+    });
+
+    var embedConfiguration = {
+	    type: 'report',
+	    id: '@Model.Report.Id',
+	    embedUrl: '@Model.Report.EmbedUrl',
+        name: '@Model.Report.Name',
+        webUrl: '@Model.Report.WebUrl',
+        accessToken: '@Model.AccessToken',
+        settings: {
+            filterPaneEnabled: false,
+            navContentPaneEnabled: false
+        }
+    };
+
+    var $partialcontainer = $('#partialcontainer');
+    var report = powerbi.embed($partialcontainer.get(0), embedConfiguration);
+    report.on("loaded", function () {
+        const filter = {
+            $schema: "http://powerbi.com/product/schema#basic",
+            target: {
+            table: "devices",
+            column: "object_name"
+        },
+            operator: "In",
+            values: ["@Model.Name"]
+        };
+        report.setFilters([filter]).then(function (result) {})
+            .catch(function (errors) {});
+    });
+</script>

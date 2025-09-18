@@ -1,0 +1,30 @@
+﻿@model dev_elmon_test_160704_1709.Models.ReportViewModel
+
+@{
+    ViewBag.Title = "Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="side-body padding-top" id="reportcontainer" style="height: 85vh;">
+</div>
+
+<script>
+    /**
+     * Получаем и запускае репорт в контейнере.
+     */
+    var embedConfiguration = {
+	    type: 'report',
+	    id: '@Model.Report.Id',
+	    embedUrl: '@Model.Report.EmbedUrl',
+        name: '@Model.Report.Name',
+        webUrl: '@Model.Report.WebUrl',
+        accessToken: '@Model.AccessToken',
+        settings: {
+            filterPaneEnabled: false,
+            navContentPaneEnabled: true
+        }
+    };
+
+    var $reportcontainer = $('#reportcontainer');
+    var report = powerbi.embed($reportcontainer.get(0), embedConfiguration);
+</script>

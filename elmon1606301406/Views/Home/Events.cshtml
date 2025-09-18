@@ -1,0 +1,65 @@
+﻿@model IEnumerable<elmon1606301406.Models.Message>
+
+@{
+    ViewBag.Title = "Events";
+}
+
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/ShowOrHideRows.js"></script>
+<script src="~/Scripts/EditStatusForm.js"></script>
+<!--<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>-->
+
+<div class="jumbotron">
+    <p class="lead">События</p>
+    <a style="cursor:pointer" href="/Home/Events?hidden=1">Отобразить скрытые события</a><br />
+    <a style="cursor:pointer" href="/Home/Events">Не отображать скрытые события</a>
+
+    <table class="table event_table" id="events_table">
+     <thead>
+        <tr>
+            <th>
+                Название объекта
+            </th>
+            <th>
+                Описание события
+            </th>
+            <th>
+                Тип события
+            </th>
+            <th>
+                Время события
+            </th>
+            <th>
+                Статус события
+            </th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var events in Model)
+        {
+            <tr>
+                <td>
+                    @Html.ActionLink(events.object_name, "Detail", new { name = events.object_name.Trim() })
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => events.mes_text)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => events.mes_type)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => events.DT)
+                </td>
+                <td>
+                 @Html.DisplayFor(modelItem => events.status_name) <br />
+                 <a href=#@events.ID class="btn btn-primary" data-toggle="modal">Редактировать</a>
+                    @Html.Partial("EditStatus", new elmon1606301406.Models.Message_to_edit(events.object_name, events.ID, events.status_name, events.mes_text, events.DT, events.hidden))
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+</div>

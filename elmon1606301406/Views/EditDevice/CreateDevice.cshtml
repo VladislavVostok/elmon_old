@@ -1,0 +1,43 @@
+﻿@model elmon1606301406.Models.CreateDevice
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    List<SelectListItem> list = new List<SelectListItem>();//Список значений для DDL
+    list.Add(new SelectListItem() { Text = "Бункер", Value = "Бункер" });//Заполняем его
+    list.Add(new SelectListItem() { Text = "ОДН", Value = "ОДН", Selected = true });
+}
+<html lang="ru">
+<body>
+    <div class="jumbotron">
+        <div class="row">
+            <div class="col-xs-6 col-sm-3">
+                <p>
+                    <a href="/Home/Contact">Вернуться</a>
+                </p>
+            </div>
+            </div>
+            <form name="createDevice" method="post">
+                <b>Создание устройства</b>
+                <table class="table table-hover">
+                    <tbody>
+                        <tr>
+                            <td class="size-string">Имя девайса</td>
+                            <td>
+                                <input class="text-box single-line" name="createDevice.Name" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="size-string">Тип девайса</td>
+                            <td>
+                                @Html.DropDownListFor(md => md.type_bunker, list)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <input type="submit" class="btn btn-primary" value="Сохранить" />
+            </form>
+        </div>
+</body>
+</html>

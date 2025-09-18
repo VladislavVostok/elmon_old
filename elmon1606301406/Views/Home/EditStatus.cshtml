@@ -1,0 +1,93 @@
+﻿@model elmon1606301406.Models.Message_to_edit
+
+@{
+    ViewBag.Title = "EditStatus";
+}
+
+<div id=@Model.ID class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title">Редактировать событие и статус устройства @Model.object_name</h4>
+            </div>
+            <div class="modal-body">
+
+        <script type="text/javascript">
+            function CorrectHidden(namechecked, namehidden) {
+                var hide = ($('input[name="' + namechecked + '"]').prop("checked")) ? "False" : "True";
+                $('input[name="' + namehidden + '"]').attr("value", hide);
+            }
+        </script>
+
+        @using (Ajax.BeginForm("EditMessageStatus", FormMethod.Post, new AjaxOptions { HttpMethod = "POST", UpdateTargetId = @Model.ID.ToString() } ))
+        {
+                <b> @Model.mes_text @Model.DT</b> <br />
+                @Html.HiddenFor(m => Model.ID)
+                @Html.HiddenFor(m => Model.object_name)
+                @Html.HiddenFor(m => Model.mes_text)
+                @Html.HiddenFor(m => Model.DT)
+                @Html.HiddenFor(m => Model.hidden)
+
+            if ((Model.status_name.Trim() != "Устранена") || (Model.status_name.Trim() != "В норме"))
+            {
+                if (Model.status_name.Trim() == "Новая")
+                {
+                        <label><input type="radio" name="status_name" value="10" onclick="HideTextarea('comment_on_close')" checked />Новая </label><br />
+                        <label><input type="radio" name="status_name" value="20" onclick="ShowTextarea('comment_on_close')" /> Решается </label><br />
+                        <label><input type="radio" name="status_name" value="30" onclick="ShowTextarea('comment_on_close')" /> Устранена </label><br />
+                    }
+
+                    if (Model.status_name.Trim() == "Решается")
+                    {
+                        <label><input type="radio" name="status_name" value="20" onclick="ShowTextarea('comment_on_close')" checked /> Решается </label><br />
+                        <label><input type="radio" name="status_name" value="30" onclick="ShowTextarea('comment_on_close')" /> Устранена </label><br />
+                }
+            }
+            if (Model.status_name.Trim() == "Устранена")
+            {
+                <label><input type="radio" name="status_name" value="30" checked /> Устранена </label><br />
+            }
+
+            if (Model.hidden == "False")
+            {
+                    <label><input type="checkbox" name="hiddencheckbox" checked onclick="CorrectHidden('hiddencheckbox', 'hidden')"/>Отображать в списке сообщений</label>
+                }
+
+                else
+                {
+                    <label><input type="checkbox" name="hiddencheckbox" onclick="CorrectHidden('hiddencheckbox', 'hidden')"/>Отображать в списке сообщений</label>
+                }
+
+                <textarea id="comment_on_close" name="comment_on_close" style="display:none;"></textarea>
+
+                <button type="button" class="btn btn-default" data-dismiss="modal">Закрыть</button>
+                            <button class="btn btn-primary" type="submit">Сохранить изменения</button>
+        }
+            </div>
+            <div class="modal-footer">
+  
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).on('click', '.btn btn-primary', function () {
+            var self = $(this);
+            $.ajax({
+                url: '/HomeController/EditMessageStatus',
+                type: 'POST',
+                data: self.closest('form').serialize(),
+                success: function(data) {
+                    if(data.success == true) {
+                        self.closest('modal fade').modal('hide');
+                        location.reload(true);
+                    } else {
+                        //    self.closest('modal fade').html('Not found');
+                        alert('Not found');
+                    }
+                }
+            });
+        });
+</script>

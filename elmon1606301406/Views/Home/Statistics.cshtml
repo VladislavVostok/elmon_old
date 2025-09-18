@@ -1,0 +1,54 @@
+﻿@model dev_elmon_test_160704_1709.Models.ReportViewModel
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="side-body padding-top">
+    <p>
+        @Html.ActionLink("Вернуться", "Detail", new { name = ViewData.Model.Name })
+    </p>
+</div>
+
+<div class="side-body padding-top" id="statcontainer" style="height: 85vh;">
+</div>
+
+
+<script>
+    /**
+     * Получаем и запускае репорт в контейнере.
+     */
+    var embedConfiguration = {
+	    type: 'report',
+	    id: '@Model.Report.Id',
+	    embedUrl: '@Model.Report.EmbedUrl',
+        name: '@Model.Report.Name',
+        webUrl: '@Model.Report.WebUrl',
+        accessToken: '@Model.AccessToken',
+
+        settings: {
+            filterPaneEnabled: false,
+            navContentPaneEnabled: false
+        }
+    };
+
+    var $statcontainer = $('#statcontainer');
+    var report = powerbi.embed($statcontainer.get(0), embedConfiguration);
+    report.on("loaded", function () {
+                 const filter = {
+  $schema: "http://powerbi.com/product/schema#basic",
+  target: {
+    table: "devices",
+    column: "object_name"
+  },
+  operator: "In",
+  values: ["@Model.Name"]
+    };
+        report.setFilters([filter])
+            .then(function (result) {
+            })
+            .catch(function (errors) {
+            });
+    });
+
+</script>

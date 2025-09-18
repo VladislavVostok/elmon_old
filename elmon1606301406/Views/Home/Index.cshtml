@@ -1,0 +1,49 @@
+﻿@model dev_elmon_test_160704_1709.Models.ReportViewModel
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="side-body padding-top" id="smbctcontainer" style="height: 85vh;">
+</div>
+<br/>
+<script>
+    /**
+     * Получаем и запускае репорт в контейнере.
+     */
+    var models = window['powerbi-client'].models;
+
+    var embedConfiguration = {
+	    type: 'report',
+	    id: '@Model.Report.Id',
+	    embedUrl: '@Model.Report.EmbedUrl',
+        name: '@Model.Report.Name',
+        webUrl: '@Model.Report.WebUrl',
+        accessToken: '@Model.AccessToken',
+        settings: {
+            filterPaneEnabled: false,
+            navContentPaneEnabled: false
+        },
+        language: 'ru'
+    };
+
+    var $smbctcontainer = $('#smbctcontainer');
+    var report = powerbi.embed($smbctcontainer.get(0), embedConfiguration);
+
+    // Get a reference to the embedded dashboard HTML element
+    var dashboardContainer = $('#smbctcontainer')[0];
+    // Get a reference to the embedded dashboard.
+    var dashboard = powerbi.get(dashboardContainer);
+    // dashboard.on will add an event listener.
+    dashboard.on("dataSelected", function (event) {
+        var z = event.detail;
+        if (z.dataPoints.length != 0) {
+            if (z.visual.type == "map") {
+                var name = z.dataPoints["0"].values["0"].value;
+                var origin = window.location.origin;
+                window.location.replace(origin + "/Home/Detail?name=" + name);   // Без сохранения истории в браузере
+                //window.location.href = "";   //Хранит историю в браузере
+            }
+        }
+    });
+</script>

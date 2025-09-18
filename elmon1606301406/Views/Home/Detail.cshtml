@@ -1,0 +1,75 @@
+﻿@model dev_elmon_test_160704_1709.Models.ReportViewModel
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="row">
+    <div class="div_down detail-container">
+        <div class="col-xs-6 col-sm-3">
+            <p>
+                @Html.ActionLink("Вернуться", "Contact")
+            </p>
+        </div>
+        <div class="col-xs-6 col-sm-3">
+            <p>
+                @Html.ActionLink("Настройки", "ObjectSettings", new { name = ViewData.Model.Name })
+            </p>
+        </div>
+        <div class="col-xs-6 col-sm-3">
+            <p>
+                @Html.ActionLink("Статистика", "Statistics", new { name = ViewData.Model.Name })
+            </p>
+        </div>
+        <div class="col-xs-6 col-sm-3">
+            <p>
+                @Html.ActionLink("Управление", "Partial", new { name = ViewData.Model.Name })
+            </p>
+        </div>
+    </div>
+    
+</div>
+
+<div class="side-body padding-top detail-report" style="height: 85vh;">
+    @Html.PowerBIReportFor(m => m.Report, new { id = "monitoringcontainer", style = "height:85vh", powerbi_access_token = Model.AccessToken })
+</div>
+
+<script>
+    /**
+     * Получаем и запускае репорт в контейнере.
+     */
+    var embedConfiguration = {
+	    type: 'report',
+	    id: '@Model.Report.Id',
+	    embedUrl: '@Model.Report.EmbedUrl',
+        name: '@Model.Report.Name',
+        webUrl: '@Model.Report.WebUrl',
+        accessToken: '@Model.AccessToken',
+        language: 'ru',
+        settings: {
+            filterPaneEnabled: false,
+            navContentPaneEnabled: false
+        }
+    };
+
+    var $monitoringcontainer = $('#monitoringcontainer');
+    var report = powerbi.embed($monitoringcontainer.get(0), embedConfiguration);
+
+
+    report.on("loaded", function () {
+                 const filter = {
+  $schema: "http://powerbi.com/product/schema#basic",
+  target: {
+    table: "devices",
+    column: "object_name"
+  },
+  operator: "In",
+  values: ["@Model.Name"]
+    };
+        report.setFilters([filter])
+            .then(function (result) {
+            })
+            .catch(function (errors) {
+            });
+    });
+</script>

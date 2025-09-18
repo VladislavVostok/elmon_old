@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elmon</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/Scripts/modernizr-2.6.2.js")
+    @Scripts.Render("~/Scripts/powerbi.js")
+    <!--Подключаем CSS Twitter Bootstrap -->
+    <link href="~/Content/bootstrap.css" rel="stylesheet" media="screen">
+    <!--Подключаем CSS Jasny Bootstrap -->
+    <link href="~/Content/jasny-bootstrap.min.css" rel="stylesheet" media="screen">
+    <!--Подключаем CSS кастомный для корректной работы меню -->
+    <link href="~/Content/Main.css" rel="stylesheet" media="screen">
+    <!--Подключаем CSS для формы управления устройствами со страницы Partial.cshtml-->
+    <link href="~/Content/Partial.css" rel="stylesheet">
+    <!-- Подключаем jQuery -->
+    <script src="~/Scripts/jquery-3.1.1.min.js"></script>
+    <!-- Подключаем плагин jQuery для фильтрации таблиц -->
+    <!--<script src="~/Scripts/jquery.dataTables.min.js"></script>-->
+    <script src="~/Scripts/ext_for_datatables.js"></script>
+    <!-- Нахождение координат -->
+    <script src="~/Scripts/yamps_API.js"></script>
+    <!-- Скрипт для работы с таблицами -->
+    <script src="~/Scripts/ShowOrHideRows.js"></script>
+    <!-- Подключаем JavaScript Twitter Bootstrap -->
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <!-- Подключаем JavaScript Jasny Bootstrap -->
+    <script src="~/Scripts/jasny-bootstrap.min.js"></script>
+
+
+</head>
+<body>
+    <div class="navmenu navmenu-default navmenu-fixed-left offcanvas-sm">
+      <div style="background-size:150px; height: 100px; background: url(../../Content/logo.svg) 100% 100% no-repeat; background-size: cover;"></div>
+        
+        <ul class="nav navmenu-nav">
+            <li>@Html.ActionLink("Домашняя", "Index", "Home")</li>
+            <li>@Html.ActionLink("Устройства", "Contact", "Home")</li>
+            <li>@Html.ActionLink("События", "Events", "Home")</li>
+            <li>@Html.ActionLink("Отчёты", "Reports", "Home")</li>
+        </ul>
+    </div>
+    <div class="navbar navbar-default navbar-fixed-top hidden-md hidden-lg">
+        <button type="button" class="navbar-toggle" data-toggle="offcanvas" data-target=".navmenu">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="#">Elmon</a>
+    </div>
+
+    <div class="container">
+        <!-- Содержимое веб-страницы-->
+        <p>@RenderBody()</p>
+    </div>
+</body>
+</html>

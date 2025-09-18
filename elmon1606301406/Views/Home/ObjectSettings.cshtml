@@ -1,0 +1,379 @@
+﻿@model elmon1606301406.Models.Editable_Model
+
+@{
+    ViewBag.Title = "ObjectSettings";
+}
+
+<!-- API Яндекса для геокодирования -->
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<!-- Инициализация карты -->
+<script type="text/javascript">
+    ymaps.ready(init);
+    var myMap;
+   
+    function init() {
+        myMap = new ymaps.Map("map", {
+            center: [@Model.GEO],
+            zoom: 12,
+            controls: []
+        }
+        );
+        var myPlacemark = new ymaps.Placemark([@Model.GEO]);
+        myMap.geoObjects.add(myPlacemark);
+        myMap.controls.add(
+             new ymaps.control.ZoomControl());
+    }
+</script>
+
+
+<script type="text/javascript">
+
+    var flag = Boolean(@Model.flag);
+    if (flag == true) {       
+        setTimeout(function () { $('#box').fadeOut('fast') }, 4000);
+    }
+    if (flag == false) {
+        $('#box').hide();
+    }
+</script>
+
+<script type="text/javascript">
+    function back() {
+       window.location.replace(window.location.origin + "/Home/Detail?name=@Model.object_name");
+    }
+</script>
+
+<style>
+    .size-input {
+        width: 100px;
+    }
+    .size-string {
+        width: 500px;
+    }
+
+    .box {
+        width: 300px;
+        height: 50px;
+        border: 3px solid #2be142;
+        float: right;
+    }
+</style>
+
+
+<div class="jumbotron" style="overflow: auto;">
+
+    <!--<div id="box" >
+        Данные <strong>успешно</strong> измененны.
+    </div>-->
+    <input type="submit" class="btn btn-primary" value="Назад" onclick="back()"/>
+          
+
+    
+
+    <p class="lead">Редактировать информацию об объекте @Model.object_name</p>
+
+    <form name="edit_form" method="post">
+
+        <input type="hidden" name="our_object.object_name" value="@Model.object_name" />
+        Адрес: <br />
+        <input class="text-box single-line" name="our_object.address" value="@Model.address" /> <br />
+        <input type="hidden" name="our_object.GEO" value="@Model.GEO" />
+        <br />
+        <input type="button" class="btn btn-info" value="Найти на карте" onClick="show()">
+        <br />
+        <br />
+        <div id="map" style="width: 600px; height: 400px;">
+        </div>
+
+        Описание: <br />
+        <input class="text-box single-line" name="our_object.description" value="@Model.description" /> <br />
+        Координаты: <br />
+        <input class="text-box single-line" name="our_object.GEO" value="@Model.GEO" /> <br />
+        Номер опоры: <br />
+        <input class="text-box single-line" name="our_object.detailed_desc" value="@Model.detailed_desc" /> <br />
+        Название выхода 1: <br />
+        <input class="text-box single-line" name="our_object.desc_elmeter1" value="@Model.desc_elmeter1" /> <br />
+        Название выхода 2: <br />
+        <input class="text-box single-line" name="our_object.desc_elmeter2" value="@Model.desc_elmeter2" /> <br />
+        Название выхода 3: <br />
+        <input class="text-box single-line" name="our_object.desc_elmeter3" value="@Model.desc_elmeter3" /> <br />
+        <br />
+
+        <b>Интервалы опроса устройства</b>
+        <table class="table table-hover">
+            <tbody>
+                <tr>
+                    <td>Интервал выхода на связь при нормальной работе</td>
+                    <td>
+                        <input class="text-box single-line size-input" name="our_object.Tcon" value="@Model.Tcon" />  мин.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Интервал выхода на связь при аварии</td>
+                    <td>
+                        <input class="text-box single-line size-input" name="our_object.TconEmerg" value="@Model.TconEmerg" />  мин.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Интервал опроса электрических счетчиков при нормальной работе</td>
+                    <td>
+                        <input class="text-box single-line size-input" name="our_object.MetTcon" value="@Model.MetTcon" />  сек.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Интервал опроса электрических счетчиков при предупреждении</td>
+                    <td>
+                        <input class="text-box single-line size-input" name="our_object.MetTconWarn" value="@Model.MetTconWarn" />   мс
+                    </td>
+                </tr>
+                <tr>
+                    <td>Интервал опроса датчика вертикальности</td>
+                    <td>
+                        <input class="text-box single-line size-input" name="our_object.VertTcon" value="@Model.VertTcon" />  мс
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br />
+        <b>Настройка отправки E-mail и SNMP</b>
+        <table class="table table-hover">
+            <tbody>
+                <tr>
+                    <td>E-mail</td>
+                    <td>Рассылка</td>
+                </tr>
+                <tr>
+                    <td><input class="text-box single-line" name="our_object.email_address" value="@Model.email_address" /></td>
+                    <td>
+                        <input type="checkbox" id="change_send_mail" name="change_send_mail" value="mail"><br>
+                    </td>
+                </tr>
+                <tr>
+                    <td>SNMP</td>
+                    <td>Рассылка</td>
+                </tr>
+                <tr>
+                    <td><input class="text-box single-line" name="our_object.SNMP_address" value="@Model.SNMP_address" /></td>
+                    <td>
+                        <input type="checkbox" id="change_send_snmp" name="change_send_snmp" value="snmp"><br>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br />
+
+        <b>Настройки для устройства</b>
+        <table class="table table-hover">
+            <tbody>
+                <tr>
+                    <td>Промежуток времени в течении, которого считается устройство отключённым и создаётся событие авария. t > 5 мин.</td>
+                    <td><input class="text-box single-line size-input" name="our_object.Tcon" value="@Model.Tcon" />  мин.</td>
+                </tr>
+            </tbody>
+        </table>
+        <br />
+        <b>Граничные значения</b>
+        <table class="table table-hover">
+            <tbody>
+                <tr>
+                    <td> </td>
+                    <td colspan="2"> Минимальное значение </td>
+                    <td colspan="2"> Максимальное значение </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>Предупреждение</td>
+                    <td>Авария</td>
+                    <td>Предупреждение</td>
+                    <td>Авария</td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Напряжение на входах
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries.min_in" value="@Model.Crash_boundaries.min_in" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries.min_in" value="@Model.Alert_boundaries.min_in" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries.max_in" value="@Model.Crash_boundaries.max_in" /> <br />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries.max_in" value="@Model.Alert_boundaries.max_in" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Напряжение на выходе
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries.min_out" value="@Model.Crash_boundaries.min_out" /> <br />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries.min_out" value="@Model.Alert_boundaries.min_out" /> <br />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries.max_out" value="@Model.Crash_boundaries.max_out" /> <br />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries.max_out" value="@Model.Alert_boundaries.max_out" /> <br />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Значение тока утечки
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries.min_leak" value="@Model.Crash_boundaries.min_leak" disabled /> <br />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries.min_leak" value="@Model.Alert_boundaries.min_leak" disabled />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries.max_leak" value="@Model.Crash_boundaries.max_leak" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries.max_leak" value="@Model.Alert_boundaries.max_leak" /> <br />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Сила тока
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries_belmeter.min_MetI" value="@Model.Crash_boundaries_belmeter.min_MetI" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries_belmeter.min_MetI" value="@Model.Alert_boundaries_belmeter.min_MetI" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries_belmeter.max_MetI" value="@Model.Crash_boundaries_belmeter.max_MetI" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries_belmeter.max_MetI" value="@Model.Alert_boundaries_belmeter.max_MetI" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Напряжение
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries_belmeter.min_MetU" value="@Model.Crash_boundaries_belmeter.min_MetU" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries_belmeter.min_MetU" value="@Model.Alert_boundaries_belmeter.min_MetU" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries_belmeter.max_MetU" value="@Model.Crash_boundaries_belmeter.max_MetU" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries_belmeter.max_MetU" value="@Model.Alert_boundaries_belmeter.max_MetU" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Мощность
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries_belmeter.min_MetPwr" value="@Model.Crash_boundaries_belmeter.min_MetPwr" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries_belmeter.min_MetPwr" value="@Model.Alert_boundaries_belmeter.min_MetPwr" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_boundaries_belmeter.max_MetPwr" value="@Model.Crash_boundaries_belmeter.max_MetPwr" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_boundaries_belmeter.max_MetPwr" value="@Model.Alert_boundaries_belmeter.max_MetPwr" />
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Вертикальность
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_verticality.min_Vert" value="@Model.Crash_verticality.min_Vert" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_verticality.min_Vert" value="@Model.Alert_verticality.min_Vert" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Crash_verticality.max_Vert" value="@Model.Crash_verticality.max_Vert" />
+                    </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_verticality.max_Vert" value="@Model.Alert_verticality.max_Vert" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br />
+
+        <b>Адреса брокера</b>
+        <table class="table table-hover">
+            <tbody>
+                <tr>
+                    <td>Адрес брокера основной</td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.AddrBro1" value="@Model.AddrBro1" /> (имя или ip адрес)
+                    </td>
+                </tr>
+                <tr>
+                    <td>Адрес брокера резервный </td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.AddrBro2" value="@Model.AddrBro2" /> (имя или ip адрес)
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <br />
+
+        <b>Установки бункера</b>
+        <table class="table table-hover">
+            <tbody>
+                <tr>
+                    <td class="size-string">Разница температуры между входом и выходом на кондиционере для признания аварии кондиционера.</td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_verticality.max_Vert" value="@Model.KondTDelt" /> &Delta;С&deg;
+                    </td>
+                </tr>
+                <tr>
+                    <td class="size-string">Время, в течении которого анализируется разница температуры кондиционера после его включения.</td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_verticality.max_Vert" value="@Model.KondTAnaliz" /> мин.
+                    </td>
+                </tr>
+                <tr>
+                    <td class="size-string">Температура, при которой включается обогреватель.</td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_verticality.max_Vert" value="@Model.ObogrevTon" /> С&deg;
+                    </td>
+                </tr>
+                <tr>
+                    <td class="size-string">Значение датчика газа.</td>
+                    <td>
+                        <input class="text-box single-line" name="our_object.Alert_verticality.max_Vert" value="@Model.GazPorog" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <input type="submit" class="btn btn-primary" value="Сохранить" />
+    </form>
+
+</div>
+
+
+
